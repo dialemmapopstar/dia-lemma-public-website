@@ -1,0 +1,354 @@
+:host {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Videon är en bakgrund: webbläsarens egna spelarknappar ska aldrig synas,
+   inte heller startknappen som Safari visar när automatisk start nekas. */
+.background::-webkit-media-controls,
+.background::-webkit-media-controls-panel,
+.background::-webkit-media-controls-start-playback-button,
+.background::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+/* Mörkar ned videon så att text och omslag alltid går att läsa. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(11 11 13 / 0.55), rgb(11 11 13 / 0.15) 45%, rgb(11 11 13 / 0.7)),
+    rgb(11 11 13 / 0.25);
+}
+
+.stage {
+  --panel: clamp(250px, 18vw, 280px);
+  position: absolute;
+  inset: 0;
+  padding: var(--edge);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'wordmark wordmark'
+    'hero     hero'
+    'social   releases';
+  column-gap: var(--edge);
+  row-gap: 20px;
+}
+
+.wordmark {
+  grid-area: wordmark;
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+button,
+a {
+  font: inherit;
+  color: var(--paper);
+}
+
+/* Den stora texten, uppställd som en affisch: tre rader som alla fyller affischens
+   bredd. Textstorleken per rad räknas ut i app.ts. Affischen ligger fritt i sin yta
+   så att den aldrig flyttar på annat. */
+.hero-zone {
+  grid-area: hero;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 0.86;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+  transition: transform 200ms ease-out;
+}
+
+.hero:hover {
+  transform: rotate(-4deg) scale(1.02);
+}
+
+.hero-row {
+  display: block;
+  min-width: 0;
+}
+
+.hero-fit {
+  display: inline-block;
+  flex: none;
+  letter-spacing: -0.015em;
+}
+
+.hero-light {
+  margin-left: 0.2em;
+  font-weight: 300;
+}
+
+/* Rad 2 är bara kontur och fylls när pekaren är över affischen. */
+.hero-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.016em) var(--paper);
+  transition: color 200ms;
+}
+
+.hero:hover .hero-outline {
+  color: var(--paper);
+}
+
+.hero-last {
+  display: flex;
+  align-items: stretch;
+  gap: 0.12em;
+}
+
+.hero-solid {
+  letter-spacing: -0.015em;
+}
+
+/* Den röda plattan fyller resten av rad 3. */
+.hero-action {
+  flex: 1;
+  min-width: 0;
+  margin: 0.07em 0 0.1em;
+  padding: 0 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--accent);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-action .hero-fit {
+  letter-spacing: 0.04em;
+}
+
+/* Runda knappar: sociala medier och bläddring. */
+.round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: none;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+}
+
+.round:hover,
+.listen:hover {
+  border-color: var(--paper);
+  background: rgb(242 239 233 / 0.1);
+}
+
+svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.brand {
+  fill: currentColor;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:is(.round, .listen, .hero, .cover-link):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.social {
+  grid-area: social;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bilden på Dia Lemma, rund, före knapparna. */
+.profile {
+  width: 56px;
+  height: 56px;
+  margin-right: 6px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.releases {
+  grid-area: releases;
+  align-self: end;
+  display: grid;
+  gap: 14px;
+}
+
+.cover-link {
+  display: block;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--ink);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
+  animation: cover-in 320ms ease-out;
+}
+
+@keyframes cover-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.release-info {
+  display: grid;
+  gap: 12px;
+}
+
+.release-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.counter {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--paper-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.listen {
+  height: 44px;
+  margin-right: auto;
+  padding: 0 18px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+}
+
+/* Smal skärm: knapparna för sociala medier staplade nere till vänster,
+   och Lyssna-länken på egen rad ovanför pilarna. */
+@media (max-width: 640px) {
+  .stage {
+    --panel: min(46vw, 220px);
+    grid-template-areas:
+      'wordmark wordmark'
+      'hero     hero'
+      'social   releases';
+    column-gap: 16px;
+    row-gap: 14px;
+  }
+
+  .social {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile {
+    margin: 0 0 6px -6px;
+  }
+
+  .release-bar {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .listen {
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-right: 0;
+  }
+}
+
+/* Låg skärm (t.ex. mobil på tvären): omslaget till vänster om titel och knappar. */
+@media (max-height: 620px) and (min-width: 641px) {
+  .stage {
+    --cover: clamp(100px, 30vh, 200px);
+    --panel: calc(var(--cover) + 14px + 230px);
+    row-gap: 12px;
+  }
+
+  .releases {
+    grid-template-columns: var(--cover) 1fr;
+    align-items: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    animation: none;
+  }
+
+  .hero {
+    transition: none;
+  }
+}

@@ -1,0 +1,95 @@
+<video
+  #bgVideo
+  class="background"
+  [src]="backgroundVideo"
+  [muted]="true"
+  muted
+  autoplay
+  loop
+  playsinline
+  disablepictureinpicture
+  disableremoteplayback
+  preload="auto"
+  aria-hidden="true"
+  tabindex="-1"
+></video>
+<div class="scrim" aria-hidden="true"></div>
+
+<main class="stage">
+  <h1 class="wordmark">{{ artistName }}</h1>
+
+  <div #heroZone class="hero-zone">
+    <a #heroPoster class="hero" [href]="hero.url" target="_blank" rel="noopener">
+      <span class="hero-row">
+        <span class="hero-fit"
+          ><b>{{ hero.heavy }}</b><span class="hero-light">{{ hero.light }}</span></span
+        >
+      </span>
+      <span class="hero-row">
+        <span class="hero-fit hero-outline">{{ hero.outline }}</span>
+      </span>
+      <span class="hero-row hero-last">
+        <span class="hero-solid">{{ hero.solid }}</span>
+        <span class="hero-action"
+          ><span class="hero-fit">{{ hero.action }}</span></span
+        >
+      </span>
+    </a>
+  </div>
+
+  <nav class="social" aria-label="Sociala medier">
+    <img class="profile" [src]="profileImage" [alt]="artistName" width="256" height="256" />
+    @for (link of socialLinks; track link.icon) {
+      <a
+        class="round"
+        [href]="link.url"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="link.label"
+        [title]="link.label"
+      >
+        <svg class="brand" viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="icons[link.icon]" />
+        </svg>
+      </a>
+    }
+  </nav>
+
+  <section class="releases" aria-label="Släpp">
+    @for (item of releases; track $index) {
+      @if ($index === index()) {
+        <a
+          class="cover-link"
+          [href]="item.soundcloudUrl"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'Lyssna på ' + item.title + ' på SoundCloud'"
+        >
+          <img class="cover" [src]="item.cover" alt="" width="800" height="800" />
+        </a>
+      }
+    }
+
+    <div class="release-info">
+      <p class="release-title" aria-live="polite">
+        <span class="counter">{{ counter() }}</span>
+        {{ release().title }}
+      </p>
+
+      <div class="release-bar">
+        <a class="listen" [href]="release().soundcloudUrl" target="_blank" rel="noopener">
+          <svg class="brand" viewBox="0 0 24 24" aria-hidden="true">
+            <path [attr.d]="icons.soundcloud" />
+          </svg>
+          Lyssna
+        </a>
+        <button type="button" class="round" (click)="previous()" aria-label="Föregående omslag">
+          <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="round" (click)="next()" aria-label="Nästa omslag">
+          <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>

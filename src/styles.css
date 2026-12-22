@@ -1,0 +1,27 @@
+:root {
+  --ink: #0b0b0d;
+  --paper: #f2efe9;
+  --paper-dim: rgb(242 239 233 / 0.62);
+  --hairline: rgb(242 239 233 / 0.35);
+  --accent: #c8102e;
+  --edge: clamp(20px, 3.2vw, 48px);
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
